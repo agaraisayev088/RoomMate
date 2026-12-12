@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Ana səhifə')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Universitet tələbələri üçün uyğun otaq yoldaşı və sərfəli kirayə mənzil tapın</h1>
+            <p>
+                RoomMate Azərbaycanda təhsil alan tələbələrin büdcəsinə və universitetinə uyğun otaq yoldaşı tapmasını,
+                ev sahiblərinin isə kirayə mənzil elanlarını birbaşa tələbələrə çatdırmasını asanlaşdıran sadə platformadır.
+            </p>
+
+            <div class="hero-actions" sec:authorize="isAnonymous()">
+                <a th:href="@{/register}" class="btn btn-primary">Qeydiyyatdan keç</a>
+                <a th:href="@{/login}" class="btn btn-outline-light">Daxil ol</a>
+            </div>
+
+            <div class="hero-actions" sec:authorize="isAuthenticated()">
+                <a th:href="@{/dashboard}" class="btn btn-primary">Şəxsi panelə keç</a>
+            </div>
+
+            <div class="hero-stats">
+                <div><strong th:text="${roommateCount}">0</strong> otaq yoldaşı elanı</div>
+                <div><strong th:text="${apartmentCount}">0</strong> kirayə mənzil elanı</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Platforma necə işləyir?</h2>
+        <div class="grid-3" style="margin-bottom: 36px;">
+            <div class="card">
+                <div class="step-number">1</div>
+                <h3>Hesab yaradın</h3>
+                <p class="card-muted">
+                    Qeydiyyat zamanı hesab növünüzü seçin: <strong>Tələbə</strong> və ya <strong>Ev sahibi</strong>.
+                </p>
+            </div>
+            <div class="card">
+                <div class="step-number">2</div>
+                <h3>Profilinizi doldurun</h3>
+                <p class="card-muted">
+                    Tələbələr universitet, büdcə və ərazi məlumatlarını əlavə edir; ev sahibləri əlaqə məlumatlarını yeniləyir.
+                </p>
+            </div>
+            <div class="card">
+                <div class="step-number">3</div>
+                <h3>Elan paylaşın və ya axtarın</h3>
+                <p class="card-muted">
+                    Tələbələr otaq yoldaşı və mənzil axtarır, ev sahibləri isə mövcud kirayə mənzillərini dərc edir.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Kimlər üçün nəzərdə tutulub?</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Tələbələr üçün</h3>
+                <ul class="meta-list" style="margin-top: 8px;">
+                    <li>Öz tələbə profilinizi yaradın və yeniləyin</li>
+                    <li>Universitet, ərazi və büdcəyə görə otaq yoldaşı axtarın</li>
+                    <li>Otaq yoldaşı axtarışı elanı yerləşdirin</li>
+                    <li>Tələbələr üçün uyğun kirayə mənzillərə baxın və ev sahibi ilə əlaqə saxlayın</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Ev sahibləri üçün</h3>
+                <ul class="meta-list" style="margin-top: 8px;">
+                    <li>Mənzilinizi tez və rahat şəkildə elan kimi dərc edin</li>
+                    <li>Qiymət, otaq sayı, boş yer sayı və ünvan məlumatlarını göstərin</li>
+                    <li>Elanlarınızı istənilən vaxt redaktə edin və ya silin</li>
+                    <li>Birbaşa tələbələrlə əlaqə qurun</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

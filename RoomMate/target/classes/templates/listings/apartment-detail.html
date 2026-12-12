@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mənzil məlumatları')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 th:text="${apartment.title}">Mənzil başlığı</h1>
+                <p class="page-subtitle">
+                    Dərc tarixi: <span th:text="${#temporals.format(apartment.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</span>
+                </p>
+            </div>
+            <a th:href="@{/apartments}" class="btn btn-outline">Bütün mənzillərə qayıt</a>
+        </div>
+
+        <div class="detail-grid">
+            <div class="card">
+                <div class="listing-top" style="margin-bottom: 14px;">
+                    <h2>Mənzil haqqında</h2>
+                    <div class="price-badge" th:text="${apartment.monthlyRent} + ' AZN/ay'">500 AZN/ay</div>
+                </div>
+
+                <table class="info-table">
+                    <tr>
+                        <th>Yerləşmə</th>
+                        <td th:text="${apartment.location}">Yasamal</td>
+                    </tr>
+                    <tr>
+                        <th>Ünvan</th>
+                        <td th:text="${apartment.address}">Hüseyn Cavid pr.</td>
+                    </tr>
+                    <tr>
+                        <th>Aylıq kirayə qiyməti</th>
+                        <td th:text="${apartment.monthlyRent} + ' AZN'">500 AZN</td>
+                    </tr>
+                    <tr>
+                        <th>Otaqların sayı</th>
+                        <td th:text="${apartment.roomCount} + ' otaq'">2 otaq</td>
+                    </tr>
+                    <tr>
+                        <th>Mövcud boş yerlərin sayı</th>
+                        <td th:text="${apartment.availableSpots} + ' nəfər'">2 nəfər</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 22px;">Mənzilin təsviri</h3>
+                <p class="listing-desc" th:text="${apartment.description}"></p>
+            </div>
+
+            <div class="card">
+                <h2>Ev sahibi ilə əlaqə</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>Ev sahibi</th>
+                        <td th:text="${apartment.owner.fullName}">Ad Soyad</td>
+                    </tr>
+                    <tr>
+                        <th>Əlaqə nömrəsi</th>
+                        <td><strong th:text="${apartment.contactPhone}">+994 50 000 00 00</strong></td>
+                    </tr>
+                    <tr>
+                        <th>E-poçt</th>
+                        <td th:text="${apartment.owner.email}">owner@mail.az</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

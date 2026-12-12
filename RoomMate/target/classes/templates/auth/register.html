@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Qeydiyyat')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="form-card form-card-narrow">
+            <h1 style="color: var(--navy); margin-bottom: 6px; font-size: 1.6rem;">Qeydiyyatdan keç</h1>
+            <p class="card-muted" style="margin-bottom: 20px;">Yeni RoomMate hesabı yaradın və hesab növünüzü seçin.</p>
+
+            <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/register}" method="post">
+                <div class="form-group">
+                    <label for="fullName">Ad və soyad</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control"
+                           placeholder="Məsələn: Əli Məmmədov" th:value="${fullName}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-poçt ünvanı</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                           placeholder="nümunə@mail.az" th:value="${email}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Əlaqə nömrəsi</label>
+                    <input type="text" id="phone" name="phone" class="form-control"
+                           placeholder="+994 50 123 45 67" th:value="${phone}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Şifrə</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                           placeholder="Ən azı 6 simvol" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hesab növü</label>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="STUDENT"
+                                   th:checked="${selectedRole == null or selectedRole == 'STUDENT'}" required>
+                            <span>Tələbə</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="OWNER"
+                                   th:checked="${selectedRole == 'OWNER'}" required>
+                            <span>Ev sahibi</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Qeydiyyatı tamamla</button>
+            </form>
+
+            <div class="form-footer">
+                Artıq hesabınız var? <a th:href="@{/login}">Daxil olun</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

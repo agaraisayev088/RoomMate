@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tələbə paneli')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="page-header">
+            <div>
+                <h1>Xoş gəlmisiniz, <span th:text="${student.fullName}">Tələbə</span></h1>
+                <p class="page-subtitle">Tələbə paneli — profilinizi idarə edin, otaq yoldaşı və kirayə mənzil tapın.</p>
+            </div>
+            <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+            <div class="stat-card">
+                <div class="stat-label">Mənim elanlarım</div>
+                <div class="stat-value" th:text="${myPostsCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Otaq yoldaşı elanları</div>
+                <div class="stat-value" th:text="${totalRoommatePosts}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Mövcud kirayə mənzillər</div>
+                <div class="stat-value" th:text="${totalApartments}">0</div>
+            </div>
+        </div>
+
+        <div th:if="${profile.university == null or profile.preferredLocation == null}" class="alert alert-error">
+            Profil məlumatlarınız tam doldurulmayıb. Digər tələbələrin sizi daha yaxşı tanıması üçün
+            <a th:href="@{/student/profile}"><strong>profilinizi tamamlayın</strong></a>.
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Profilim</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Universitet, yaş, cins, aylıq büdcə, üstünlük verilən ərazi və haqqınızda qısa məlumatı yeniləyin.
+                </p>
+                <a th:href="@{/student/profile}" class="btn btn-outline">Profilə bax və redaktə et</a>
+            </div>
+
+            <div class="card">
+                <h3>Otaq yoldaşı axtar</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Digər tələbələrin elanlarına baxın, universitet, ərazi və büdcəyə görə filtrləyin.
+                </p>
+                <a th:href="@{/roommates}" class="btn btn-primary">Elanlara bax</a>
+            </div>
+
+            <div class="card">
+                <h3>Mənzil elanlarına bax</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Ev sahiblərinin yerləşdirdiyi kirayə mənzilləri ərazi, qiymət və otaq sayına görə axtarın.
+                </p>
+                <a th:href="@{/apartments}" class="btn btn-navy">Kirayə mənzillər</a>
+            </div>
+
+            <div class="card">
+                <h3>Öz elanlarım</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Paylaşdığınız otaq yoldaşı elanlarına baxın, onları redaktə edin və ya silin.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a th:href="@{/student/posts}" class="btn btn-outline">Öz elanlarım</a>
+                    <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

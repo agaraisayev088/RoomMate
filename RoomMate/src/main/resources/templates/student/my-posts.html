@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Öz elanlarım')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="page-header">
+            <div>
+                <h1>Öz elanlarım</h1>
+                <p class="page-subtitle">Yerləşdirdiyiniz otaq yoldaşı elanlarını buradan idarə edə bilərsiniz.</p>
+            </div>
+            <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-state">
+            <h3>Hələ heç bir elanınız yoxdur</h3>
+            <p>Otaq yoldaşı tapmaq üçün ilk elanınızı yaradın.</p>
+            <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(posts)}" class="grid-2">
+            <div th:each="post : ${posts}" class="listing-card">
+                <div>
+                    <div class="listing-top">
+                        <div class="listing-title" th:text="${post.title}">Elan başlığı</div>
+                        <div class="price-badge" th:text="${post.monthlyBudget} + ' AZN/ay'">200 AZN/ay</div>
+                    </div>
+
+                    <ul class="meta-list" style="margin-top: 10px;">
+                        <li><strong>Universitet:</strong> <span th:text="${post.university}">BDU</span></li>
+                        <li><strong>Ərazi:</strong> <span th:text="${post.location}">Yasamal</span></li>
+                        <li><strong>Üstünlük verilən cins:</strong> <span th:text="${post.preferredGender}">Fərqi yoxdur</span></li>
+                        <li><strong>Tarix:</strong> <span th:text="${#temporals.format(post.createdAt, 'dd.MM.yyyy')}">01.01.2026</span></li>
+                    </ul>
+
+                    <p class="listing-desc" style="margin-top: 10px;" th:text="${post.description}"></p>
+                </div>
+
+                <div class="card-actions">
+                    <a th:href="@{/roommates/{id}(id=${post.id})}" class="btn btn-outline btn-sm">Ətraflı bax</a>
+                    <a th:href="@{/student/posts/{id}/edit(id=${post.id})}" class="btn btn-primary btn-sm">Redaktə et</a>
+                    <form th:action="@{/student/posts/{id}/delete(id=${post.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

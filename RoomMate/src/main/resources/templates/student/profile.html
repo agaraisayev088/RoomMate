@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tələbə profili')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Tələbə profilim</h1>
+                <p class="page-subtitle">Profil məlumatlarınız otaq yoldaşı axtarışında digər tələbələrə göstərilir.</p>
+            </div>
+            <a th:href="@{/student/dashboard}" class="btn btn-outline">Panelə qayıt</a>
+        </div>
+
+        <div class="form-card">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <form th:action="@{/student/profile}" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Ad və soyad</label>
+                        <input type="text" id="fullName" name="fullName" class="form-control"
+                               th:value="${student.fullName}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Əlaqə nömrəsi</label>
+                        <input type="text" id="phone" name="phone" class="form-control"
+                               th:value="${student.phone}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>E-poçt ünvanı</label>
+                    <input type="email" class="form-control" th:value="${student.email}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="university">Universitet</label>
+                    <input type="text" id="university" name="university" class="form-control"
+                           placeholder="Məsələn: Bakı Dövlət Universiteti (BDU)"
+                           th:value="${profile.university}">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Yaş</label>
+                        <input type="number" id="age" name="age" class="form-control"
+                               min="15" max="80" placeholder="Məsələn: 19"
+                               th:value="${profile.age}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Cins</label>
+                        <select id="gender" name="gender" class="form-control">
+                            <option value="">Seçin</option>
+                            <option value="Kişi" th:selected="${profile.gender == 'Kişi'}">Kişi</option>
+                            <option value="Qadın" th:selected="${profile.gender == 'Qadın'}">Qadın</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monthlyBudget">Aylıq büdcə (AZN)</label>
+                        <input type="number" id="monthlyBudget" name="monthlyBudget" class="form-control"
+                               min="1" placeholder="Məsələn: 200"
+                               th:value="${profile.monthlyBudget}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredLocation">Üstünlük verilən ərazi</label>
+                        <input type="text" id="preferredLocation" name="preferredLocation" class="form-control"
+                               placeholder="Məsələn: Elmlər Akademiyası, Yasamal"
+                               th:value="${profile.preferredLocation}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Haqqımda qısa məlumat</label>
+                    <textarea id="bio" name="bio" class="form-control"
+                              placeholder="Özünüz, gündəlik rejiminiz və axtardığınız otaq yoldaşı haqqında qısa yazın"
+                              th:text="${profile.bio}"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Məlumatları yadda saxla</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

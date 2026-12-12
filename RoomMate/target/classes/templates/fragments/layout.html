@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | RoomMate'">RoomMate</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:fragment="navbar" class="navbar">
+    <div class="container navbar-inner">
+        <a th:href="@{/}" class="brand">Room<span>Mate</span></a>
+
+        <nav class="nav-links">
+            <a th:href="@{/}">Ana səhifə</a>
+
+            <th:block sec:authorize="hasRole('STUDENT')">
+                <a th:href="@{/student/dashboard}">Tələbə paneli</a>
+                <a th:href="@{/roommates}">Otaq yoldaşı axtar</a>
+                <a th:href="@{/apartments}">Kirayə mənzillər</a>
+                <a th:href="@{/student/posts}">Öz elanlarım</a>
+                <a th:href="@{/student/profile}">Profilim</a>
+            </th:block>
+
+            <th:block sec:authorize="hasRole('OWNER')">
+                <a th:href="@{/owner/dashboard}">Ev sahibi paneli</a>
+                <a th:href="@{/owner/apartments}">Mənzil elanlarım</a>
+                <a th:href="@{/owner/apartments/new}">Yeni elan</a>
+                <a th:href="@{/owner/profile}">Profilim</a>
+            </th:block>
+
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Daxil ol</a>
+                <a th:href="@{/register}" class="nav-btn">Qeydiyyatdan keç</a>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="btn-logout">Çıxış</button>
+                </form>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="alerts">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container footer-inner">
+        <div><strong>RoomMate</strong> — Azərbaycan universitet tələbələri üçün otaq yoldaşı və kirayə mənzil platforması</div>
+        <div>© 2026 RoomMate. Bütün hüquqlar qorunur.</div>
+    </div>
+</footer>
+
+</body>
+</html>

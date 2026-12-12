@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Mənzil elanını redaktə et' : 'Yeni mənzil elanı')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 th:text="${isEdit} ? 'Mənzil elanını redaktə et' : 'Yeni mənzil elanı yerləşdir'">Yeni mənzil elanı</h1>
+                <p class="page-subtitle">Kirayə mənzil haqqında bütün vacib məlumatları dəqiq daxil edin.</p>
+            </div>
+            <a th:href="@{/owner/apartments}" class="btn btn-outline">Elanlarıma qayıt</a>
+        </div>
+
+        <div class="form-card">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <form th:action="${isEdit} ? @{/owner/apartments/{id}/edit(id=${apartment.id})} : @{/owner/apartments/new}"
+                  th:object="${apartment}" method="post">
+
+                <div class="form-group">
+                    <label for="title">Elanın başlığı</label>
+                    <input type="text" id="title" th:field="*{title}" class="form-control"
+                           placeholder="Məsələn: Elmlər metrosuna yaxın 2 otaqlı təmirli mənzil" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Yerləşmə (rayon / metro)</label>
+                        <input type="text" id="location" th:field="*{location}" class="form-control"
+                               placeholder="Məsələn: Yasamal, Elmlər Akademiyası" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthlyRent">Aylıq kirayə qiyməti (AZN)</label>
+                        <input type="number" id="monthlyRent" th:field="*{monthlyRent}" class="form-control"
+                               min="1" placeholder="Məsələn: 500" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Ünvan</label>
+                    <input type="text" id="address" th:field="*{address}" class="form-control"
+                           placeholder="Məsələn: Hüseyn Cavid prospekti, bina 24" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomCount">Otaqların sayı</label>
+                        <input type="number" id="roomCount" th:field="*{roomCount}" class="form-control"
+                               min="1" max="10" placeholder="Məsələn: 2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availableSpots">Mövcud boş yerlərin sayı</label>
+                        <input type="number" id="availableSpots" th:field="*{availableSpots}" class="form-control"
+                               min="1" max="15" placeholder="Məsələn: 3" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPhone">Əlaqə nömrəsi</label>
+                    <input type="text" id="contactPhone" th:field="*{contactPhone}" class="form-control"
+                           placeholder="+994 50 123 45 67" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Mənzilin təsviri</label>
+                    <textarea id="description" th:field="*{description}" class="form-control"
+                              placeholder="Mənzilin şəraiti, mebel, internet, istilik sistemi və qaydalar barədə yazın" required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${isEdit} ? 'Dəyişiklikləri yadda saxla' : 'Elanı dərc et'">Elanı dərc et</button>
+                    <a th:href="@{/owner/apartments}" class="btn btn-outline">Ləğv et</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

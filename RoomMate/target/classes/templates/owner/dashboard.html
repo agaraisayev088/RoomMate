@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ev sahibi paneli')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="page-header">
+            <div>
+                <h1>Xoş gəlmisiniz, <span th:text="${owner.fullName}">Ev sahibi</span></h1>
+                <p class="page-subtitle">Ev sahibi paneli — kirayə mənzil elanlarınızı yerləşdirin və idarə edin.</p>
+            </div>
+            <a th:href="@{/owner/apartments/new}" class="btn btn-primary">Yeni mənzil elanı yerləşdir</a>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+            <div class="stat-card">
+                <div class="stat-label">Dərc etdiyim mənzil elanları</div>
+                <div class="stat-value" th:text="${myListingsCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Ümumi mövcud boş yerlər</div>
+                <div class="stat-value" th:text="${totalAvailableSpots}">0</div>
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>Profilim</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Ad, soyad və tələbələrin əlaqə saxlaması üçün telefon nömrənizi yeniləyin.
+                </p>
+                <a th:href="@{/owner/profile}" class="btn btn-outline">Profilə bax</a>
+            </div>
+
+            <div class="card">
+                <h3>Mənim mənzil elanlarım</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Bütün dərc olunmuş mənzil elanlarınıza baxın, redaktə edin və ya silin.
+                </p>
+                <a th:href="@{/owner/apartments}" class="btn btn-navy">Elanlarıma bax</a>
+            </div>
+
+            <div class="card">
+                <h3>Yeni mənzil elanı</h3>
+                <p class="card-muted" style="margin-bottom: 14px;">
+                    Tələbələr üçün kirayə mənzil haqqında yeni elan yaradın və yayımlayın.
+                </p>
+                <a th:href="@{/owner/apartments/new}" class="btn btn-primary">Yeni elan yerləşdir</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

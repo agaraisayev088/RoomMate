@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Otaq yoldaşı elanı')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 th:text="${post.title}">Otaq yoldaşı elanı</h1>
+                <p class="page-subtitle">
+                    Dərc tarixi: <span th:text="${#temporals.format(post.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</span>
+                </p>
+            </div>
+            <a th:href="@{/roommates}" class="btn btn-outline">Bütün elanlara qayıt</a>
+        </div>
+
+        <div class="detail-grid">
+            <div class="card">
+                <div class="listing-top" style="margin-bottom: 14px;">
+                    <h2>Elan məlumatları</h2>
+                    <div class="price-badge" th:text="${post.monthlyBudget} + ' AZN/ay'">200 AZN/ay</div>
+                </div>
+
+                <table class="info-table">
+                    <tr>
+                        <th>Universitet</th>
+                        <td th:text="${post.university}">BDU</td>
+                    </tr>
+                    <tr>
+                        <th>Üstünlük verilən ərazi</th>
+                        <td th:text="${post.location}">Yasamal</td>
+                    </tr>
+                    <tr>
+                        <th>Aylıq büdcə</th>
+                        <td th:text="${post.monthlyBudget} + ' AZN'">200 AZN</td>
+                    </tr>
+                    <tr>
+                        <th>Üstünlük verilən cins</th>
+                        <td th:text="${post.preferredGender}">Fərqi yoxdur</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 22px;">Elanın təsviri</h3>
+                <p class="listing-desc" th:text="${post.description}"></p>
+            </div>
+
+            <div class="card">
+                <h2>Tələbə profili</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>Ad və soyad</th>
+                        <td th:text="${post.student.fullName}">Ad Soyad</td>
+                    </tr>
+                    <tr>
+                        <th>Əlaqə nömrəsi</th>
+                        <td th:text="${post.student.phone}">+994 50 000 00 00</td>
+                    </tr>
+                    <tr>
+                        <th>E-poçt</th>
+                        <td th:text="${post.student.email}">student@mail.az</td>
+                    </tr>
+                    <tr th:if="${profile != null and profile.university != null}">
+                        <th>Universitet</th>
+                        <td th:text="${profile.university}">BDU</td>
+                    </tr>
+                    <tr th:if="${profile != null and profile.age != null}">
+                        <th>Yaş</th>
+                        <td th:text="${profile.age}">20</td>
+                    </tr>
+                    <tr th:if="${profile != null and profile.gender != null}">
+                        <th>Cins</th>
+                        <td th:text="${profile.gender}">Kişi</td>
+                    </tr>
+                    <tr th:if="${profile != null and profile.monthlyBudget != null}">
+                        <th>Profil büdcəsi</th>
+                        <td th:text="${profile.monthlyBudget} + ' AZN/ay'">200 AZN/ay</td>
+                    </tr>
+                    <tr th:if="${profile != null and profile.preferredLocation != null}">
+                        <th>İstədiyi ərazi</th>
+                        <td th:text="${profile.preferredLocation}">Elmlər</td>
+                    </tr>
+                </table>
+
+                <div th:if="${profile != null and profile.bio != null}" style="margin-top: 16px;">
+                    <h3>Haqqında</h3>
+                    <p class="card-muted" th:text="${profile.bio}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

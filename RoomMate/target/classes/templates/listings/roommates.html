@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Otaq yoldaşı axtarışı')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+
+        <div class="page-header">
+            <div>
+                <h1>Otaq yoldaşı axtarışı</h1>
+                <p class="page-subtitle">Tələbələrin yerləşdirdiyi elanları ərazi, universitet və aylıq büdcəyə görə filtrləyin.</p>
+            </div>
+            <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+        </div>
+
+        <form th:action="@{/roommates}" method="get" class="filter-box">
+            <div class="filter-grid">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="location">Ərazi / Yerləşmə</label>
+                    <input type="text" id="location" name="location" class="form-control"
+                           placeholder="Məsələn: Yasamal, 28 May" th:value="${location}">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="university">Universitet</label>
+                    <input type="text" id="university" name="university" class="form-control"
+                           placeholder="Məsələn: BDU, ADNSU" th:value="${university}">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="maxBudget">Maksimum büdcə (AZN)</label>
+                    <input type="number" id="maxBudget" name="maxBudget" class="form-control"
+                           min="1" placeholder="Məsələn: 250" th:value="${maxBudget}">
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Axtar</button>
+                    <a th:href="@{/roommates}" class="btn btn-outline">Təmizlə</a>
+                </div>
+            </div>
+        </form>
+
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-state">
+            <h3>Uyğun otaq yoldaşı elanı tapılmadı</h3>
+            <p>Axtarış filtrlərini dəyişdirin və ya öz elanınızı yerləşdirin.</p>
+            <a th:href="@{/student/posts/new}" class="btn btn-primary">Yeni elan yarat</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(posts)}" class="grid-2">
+            <div th:each="post : ${posts}" class="listing-card">
+                <div>
+                    <div class="listing-top">
+                        <div class="listing-title" th:text="${post.title}">Elan başlığı</div>
+                        <div class="price-badge" th:text="${post.monthlyBudget} + ' AZN/ay'">200 AZN/ay</div>
+                    </div>
+
+                    <ul class="meta-list" style="margin-top: 10px;">
+                        <li><strong>Tələbə:</strong> <span th:text="${post.student.fullName}">Ad Soyad</span></li>
+                        <li><strong>Universitet:</strong> <span th:text="${post.university}">BDU</span></li>
+                        <li><strong>Ərazi:</strong> <span th:text="${post.location}">Yasamal</span></li>
+                        <li><strong>Üstünlük verilən cins:</strong> <span th:text="${post.preferredGender}">Fərqi yoxdur</span></li>
+                    </ul>
+
+                    <p class="listing-desc" style="margin-top: 10px;" th:text="${post.description}"></p>
+                </div>
+
+                <div class="card-actions">
+                    <a th:href="@{/roommates/{id}(id=${post.id})}" class="btn btn-primary btn-sm">Profilə və ətraflı məlumata bax</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

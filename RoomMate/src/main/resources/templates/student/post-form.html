@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Elanı redaktə et' : 'Yeni elan yarat')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 th:text="${isEdit} ? 'Otaq yoldaşı elanını redaktə et' : 'Yeni otaq yoldaşı elanı yarat'">Yeni elan</h1>
+                <p class="page-subtitle">Axtardığınız otaq yoldaşı və yaşayış şərtləri haqqında məlumat daxil edin.</p>
+            </div>
+            <a th:href="@{/student/posts}" class="btn btn-outline">Öz elanlarıma qayıt</a>
+        </div>
+
+        <div class="form-card">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <form th:action="${isEdit} ? @{/student/posts/{id}/edit(id=${post.id})} : @{/student/posts/new}"
+                  th:object="${post}" method="post">
+
+                <div class="form-group">
+                    <label for="title">Elanın başlığı</label>
+                    <input type="text" id="title" th:field="*{title}" class="form-control"
+                           placeholder="Məsələn: Elmlər yaxınlığında səliqəli otaq yoldaşı axtarıram" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="university">Universitet</label>
+                        <input type="text" id="university" th:field="*{university}" class="form-control"
+                               placeholder="Məsələn: ADNSU, BDU, UNEC" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Ərazi / Yerləşmə</label>
+                        <input type="text" id="location" th:field="*{location}" class="form-control"
+                               placeholder="Məsələn: Yasamal, 28 May" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monthlyBudget">Aylıq büdcə (AZN)</label>
+                        <input type="number" id="monthlyBudget" th:field="*{monthlyBudget}" class="form-control"
+                               min="1" placeholder="Məsələn: 220" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredGender">Üstünlük verilən cins</label>
+                        <select id="preferredGender" th:field="*{preferredGender}" class="form-control">
+                            <option value="Fərqi yoxdur">Fərqi yoxdur</option>
+                            <option value="Kişi">Kişi</option>
+                            <option value="Qadın">Qadın</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Elanın təsviri</label>
+                    <textarea id="description" th:field="*{description}" class="form-control"
+                              placeholder="Şərtlər, yaşayış tərzi və əlavə qeydlərinizi yazın" required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${isEdit} ? 'Dəyişiklikləri yadda saxla' : 'Elanı dərc et'">Elanı dərc et</button>
+                    <a th:href="@{/student/posts}" class="btn btn-outline">Ləğv et</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
